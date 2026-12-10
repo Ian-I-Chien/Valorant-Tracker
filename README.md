@@ -1,11 +1,12 @@
 # Valorant Tracker Bot
 
-A lightweight Discord bot that tracks registered Valorant accounts and posts
-a graphical scoreboard when a new match is completed. It is designed to run as
-a single process on a Raspberry Pi and uses SQLite for local persistence.
+A lightweight Discord bot that automatically tracks registered Valorant accounts and generates graphical scoreboards for newly completed matches.
 
-Match and account data come from the
+Designed to run as a single process on a Raspberry Pi, the bot uses SQLite for lightweight local data storage.
+
+Match and account data are retrieved through the
 [HenrikDev unofficial Valorant API](https://github.com/Henrik-3/unofficial-valorant-api).
+
 
 ## Preview
 
