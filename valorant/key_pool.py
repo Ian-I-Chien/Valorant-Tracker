@@ -87,7 +87,9 @@ class KeyPool:
         self._global_until = 0.0
         self._failures = 0
 
-    async def acquire(self, max_wait: float = 5) -> KeyState:
+    async def acquire(self, max_wait: float | None = None) -> KeyState:
+        if max_wait is None:
+            max_wait = 10 if len(self.states) == 1 else 5
         deadline = time.monotonic() + max_wait
         async with self._condition:
             while True:
@@ -132,7 +134,7 @@ class KeyPool:
                     pass
 
     @asynccontextmanager
-    async def lease(self, max_wait: float = 5):
+    async def lease(self, max_wait: float | None = None):
         state = await self.acquire(max_wait)
         try:
             yield state
