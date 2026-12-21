@@ -107,7 +107,9 @@ No keys means API requests fail with a configuration error, without unauthentica
 - HTTP 403 can indicate maintenance; a 429 without personal exhaustion can be
   global. Both back off the entire pool rather than cycling through credentials.
   Network errors and HTTP 5xx use shared exponential backoff (2–60 seconds).
-- One request waits at most 5 seconds for a key, tries at most 3 keys, and has a
+- One request waits at most 5 seconds for a key when several keys are configured,
+  or 10 seconds when only one key is configured (a single key serializes requests,
+  so a queued request needs more headroom). It tries at most 3 keys and has a
   30-second total deadline. Exhaustion/failure uses eligible stale cache or reports
   temporary unavailability. HTTP connections retain their 8-second connect and
   20-second total timeouts.
